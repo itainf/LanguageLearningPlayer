@@ -1,0 +1,14 @@
+{
+  "books": [
+    {
+      "key": "daily",
+      "title": "日常英语",
+      "path": "./daily"
+    },
+    {
+      "key": "stories",
+      "title": "英语小故事",
+      "path": "./stories"
+    }
+  ]
+}

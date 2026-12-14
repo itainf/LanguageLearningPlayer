@@ -1,0 +1,32 @@
+import { expect, test } from '@playwright/test'
+
+test('small is the original size and medium and large persist without overflow', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Excuse Me!' })).toBeVisible()
+  await page.getByRole('button', { name: '设置', exact: true }).click()
+  const selector = page.getByLabel('字号', { exact: true })
+  await expect(selector).toHaveValue('small')
+  const headerSize = await page.locator('.brand').evaluate(el => getComputedStyle(el).fontSize)
+  const fontSize = () => page.locator('.cue-copy').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize))
+  expect(await fontSize()).toBe(14)
+  const initialSentenceSize = await page.locator('.current-sentence').evaluate(el => parseFloat(getComputedStyle(el).fontSize))
+  await selector.selectOption('medium')
+  expect(await fontSize()).toBeCloseTo(16.1, 1)
+  await selector.selectOption('large')
+  expect(await fontSize()).toBeCloseTo(18.2, 1)
+  expect(await page.locator('.current-sentence').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeCloseTo(initialSentenceSize * 1.3, 1)
+  expect(await page.locator('.brand').evaluate(el => getComputedStyle(el).fontSize)).toBe(headerSize)
+  await page.reload()
+  await page.getByRole('button', { name: '设置', exact: true }).click()
+  await expect(selector).toHaveValue('large')
+  for (const width of [320, 390, 820, 1440]) {
+    await page.setViewportSize({ width, height: 1000 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+  await page.getByLabel('界面样式').selectOption('light')
+  await page.getByLabel('页面布局', { exact: true }).selectOption('focus')
+  await page.getByRole('button', { name: '听写', exact: true }).click()
+  expect(await page.locator('.word-field input').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBe(22)
+  await selector.selectOption('small')
+  expect(await page.locator('.word-field input').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBe(22)
+})

@@ -1,0 +1,115 @@
+/* Mobile is a layout of the same study session, not a second player. */
+.mobile-home,.mobile-mode-picker,.mobile-study-tabs{display:none}
+@media(max-width:760px){
+  .app-shell,.app-shell.panel-open{padding-left:0;padding-bottom:calc(74px + env(safe-area-inset-bottom));min-height:100dvh}
+  .navigation-rail{inset:auto 0 0;width:100%;height:calc(66px + env(safe-area-inset-bottom));padding:5px max(8px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));flex-direction:row;justify-content:space-around;gap:5px;border:0;border-top:1px solid var(--line);background:var(--color-panel);z-index:40}
+  .navigation-rail .rail-logo{display:none}.navigation-rail .rail-button{flex:1;width:auto;min-height:52px;gap:3px;font-size:11px}.navigation-rail .rail-settings{margin-top:0}.navigation-rail .mobile-home{display:flex}
+  .app-header,.panel-open .app-header{padding:10px 14px;gap:9px;border-bottom:1px solid var(--line)}.app-header .brand{font-size:16px}.app-header .brand-icon,.app-header .brand-sub{display:none}
+  .header-controls{flex:1 1 100%;margin:0;padding:0;background:transparent!important;gap:8px;max-width:100%}.header-controls .course-button{flex:1 1 100%;padding:3px 0;min-height:28px;font-size:13px}.course-title{text-align:left}.header-controls .desktop-learning-modes,.header-controls .layout-switch{display:none}
+  .mobile-mode-picker{display:flex;align-items:center;gap:8px;color:var(--color-muted);font-size:12px}.mobile-mode-picker select,.header-controls #rate{font-size:14px;padding:6px 10px;min-height:36px}.header-controls #rate{margin-left:auto}
+  .study-grid,.focus-layout .study-grid{display:flex;flex-direction:column;min-height:0;gap:0}.player-pane,.focus-layout .player-pane{display:contents}
+  .audio-card,.focus-layout .audio-card{order:0;margin:12px 12px 0;padding:12px 14px;border-radius:12px;min-width:0;text-align:left}
+  .audio-card .audio-meta,.audio-card .disc,.audio-card>.eyebrow,.audio-card .wave{display:none}.audio-card h1,.focus-layout .audio-card h1{font-size:15px;line-height:1.4;font-weight:600;margin:0 0 5px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .audio-card .timeline{margin:8px 0;height:5px}.audio-card .time-row{font-size:10px}.audio-controls,.focus-layout .audio-card .audio-controls{margin-top:5px;gap:10px}.audio-controls .play-button{width:40px;height:40px;min-height:40px}.audio-controls .icon-button{min-width:40px;min-height:40px}.loop-control{margin-left:auto;font-size:11px;min-height:40px}.audio-card .pcm-notice{font-size:10px;line-height:1.5;margin-top:6px}
+  .mobile-study-tabs{order:1;display:flex;gap:6px;margin:12px 14px 0;border-bottom:1px solid var(--line)}.mobile-study-tabs button{flex:1;min-height:42px;border:0;border-bottom:2px solid transparent;background:transparent;font-size:14px;color:var(--color-muted)}.mobile-study-tabs [aria-selected=true]{border-bottom-color:var(--color-accent);color:var(--color-accent);font-weight:600}.mobile-study-tabs span{font-size:10px;margin-left:5px}
+  .practice-area,.focus-layout .practice-area{order:2;padding:22px 16px 16px;min-height:240px;flex:none}.practice-heading,.focus-layout .practice-heading{margin-bottom:24px}.word-inputs,.focus-layout .word-inputs{gap:12px 9px;margin-bottom:22px}.word-field input,.word-field .word-punctuation{font-size:22px}.word-field input{min-height:44px}.word-field{scroll-margin-top:16px;scroll-margin-bottom:100px}.current-sentence{font-size:calc(22px * var(--subtitle-scale,1));line-height:1.8}.practice-actions{gap:8px}.primary-button,.secondary-button,.text-button{min-height:42px;font-size:12px}.keyboard-hints{display:none}.feedback{font-size:13px;margin-top:12px;min-height:24px}
+  .lesson-footer,.focus-layout .lesson-footer{order:3;padding:8px 16px 20px;min-width:0}.summary{font-size:10px}.subtitle-pane,.focus-layout .subtitle-pane{order:2;margin:0 12px 16px;min-height:260px;max-height:none;border:1px solid var(--line);border-radius:0 0 12px 12px;overflow:hidden}.subtitle-list,.focus-layout .subtitle-list{overflow:visible;padding:8px;min-height:0}.subtitle-top,.focus-layout .subtitle-top{padding:8px 10px}.subtitle-heading{gap:7px;font-size:12px}.subtitle-heading .subtitle-options{order:3;flex-basis:100%;margin:0}.subtitle-heading .backup-buttons{margin-left:auto}.subtitle-row{padding:12px 8px;scroll-margin-top:12px;scroll-margin-bottom:90px}.cue-copy{font-size:calc(15px * var(--subtitle-scale,1))}.cue-copy .subtitle-translation{font-size:calc(14px * var(--subtitle-scale,1))}.subtitle-foot{padding:12px;font-size:11px}
+  .app-shell:not(.show-subtitles) .subtitle-pane{display:none}.show-subtitles .practice-area,.show-subtitles .lesson-footer{display:none}
+  .drawer-overlay{inset:0 0 calc(66px + env(safe-area-inset-bottom));width:auto;background:var(--color-page);z-index:35}.course-drawer{width:100%;max-width:none;height:100%;padding:20px max(16px,env(safe-area-inset-right)) 30px max(16px,env(safe-area-inset-left));border:0;box-shadow:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.course-drawer>div:first-child{position:sticky;top:-20px;z-index:2;padding:8px 0 12px;background:inherit}.course-drawer h2{font-size:20px}.course-drawer input,.course-drawer select,.course-drawer textarea{font-size:16px}.vocabulary-search{flex-wrap:wrap}.vocabulary-search input{flex:1;min-width:140px}.vocabulary-search select{width:auto}.book-tabs{margin-top:20px}.course-list button{min-height:48px;font-size:14px}.library-sources button{min-height:44px}.settings-panel select{min-height:44px}
+  .recitation-toolbar{justify-content:flex-start;font-size:12px;margin-bottom:18px;gap:12px}.recitation-toolbar label{flex:1 1 130px;flex-wrap:wrap}.recitation-toolbar select{max-width:100%;font-size:13px;min-height:40px}.recording-panel{margin-top:20px}.microphone-settings select{font-size:14px;min-height:40px}.recording-actions{gap:8px}.record-button{min-height:44px}.recording-status{font-size:12px}
+  .app-footer{display:none}.alert{padding:10px 14px}.keyboard-open .navigation-rail{display:none}.keyboard-open{padding-bottom:20px}.keyboard-open .drawer-overlay{bottom:0}.keyboard-open .app-header{position:static}
+}
+@media(max-width:760px){.study-actions .study-primary{min-height:48px;font-size:14px}.study-actions-secondary .secondary-button,.study-actions-secondary .more-actions{min-height:44px}}
+
+.desktop-recitation-settings{align-items:center;gap:16px}.desktop-recitation-settings label{display:flex;align-items:center;gap:8px;white-space:nowrap}.recitation-settings-summary{display:none}
+.recitation-settings-overlay{position:fixed;inset:0;z-index:85;background:#03071380;display:flex;align-items:flex-end}.recitation-settings-sheet{width:100%;max-height:85dvh;overflow:auto;background:var(--color-panel);color:var(--color-ink);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom))}.recitation-settings-sheet header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.recitation-settings-sheet h2{font-size:17px}.recitation-settings-sheet .icon-button{min-width:44px;min-height:44px}.recitation-settings-sheet fieldset{border:0;min-width:0;margin:0 0 20px;padding:0}.recitation-settings-sheet legend{font-size:13px;color:var(--color-muted);margin-bottom:10px}.settings-choices{display:flex;gap:8px}.settings-choices button{flex:1;min-width:0;min-height:46px;font-size:14px;border:1px solid var(--line);border-radius:8px;color:var(--color-ink);background:var(--color-page)}.settings-choices button[aria-pressed=true]{border-color:var(--color-accent);background:#a497ff20;color:var(--color-accent);font-weight:600}.recitation-settings-sheet .settings-apply{min-height:48px;width:100%;font-size:14px}
+@media(max-width:760px){.desktop-recitation-settings{display:none}.recitation-settings-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:0;min-height:44px;padding:9px 12px;margin:0 0 24px;border:1px solid var(--line);border-radius:9px;background:var(--color-panel);color:var(--color-muted);font-size:12px;text-align:left}.recitation-settings-summary>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.summary-adjust{display:flex;align-items:center;gap:5px;flex:none;color:var(--color-accent)}}
+
+/* Both writing modes share the same full-width action row and spacing. */
+@media(max-width:760px){.practice-area>.recitation-panel{min-width:0;width:100%;margin-bottom:0}.study-actions-secondary{min-width:0;width:100%}.study-actions .study-primary{min-width:0;box-sizing:border-box}}
+
+/* Use the same compact controls for dictation and recitation. */
+@media(max-width:760px){
+  .practice-area>.compact-writing-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-self:center;width:auto;max-width:100%;gap:6px;margin:10px auto 0}
+  .compact-writing-actions .study-actions-secondary{display:contents}
+  .compact-writing-actions .secondary-button,.compact-writing-actions .text-button,.compact-writing-actions .study-primary{width:auto;min-width:0;min-height:36px;font-size:12px;padding:6px 8px;gap:5px;white-space:nowrap}
+  .compact-writing-actions .more-actions{order:0;padding:6px;min-width:30px}
+  .compact-writing-actions .study-primary{order:1}
+  .compact-writing-actions .study-result{width:100%;order:2;font-size:11px;min-height:20px}
+}
+
+/* Shared compact sizing across all learning modes, on desktop and mobile. */
+.practice-area,.lesson-footer{--study-button-height:36px;--study-button-font:12px}
+.practice-area :is(.primary-button,.secondary-button,.text-button,.record-button),.lesson-footer .text-button{min-height:var(--study-button-height);font-size:var(--study-button-font);line-height:20px;padding:6px 8px;gap:5px;border-radius:7px}
+.practice-area :is(.primary-button,.secondary-button,.text-button,.record-button) svg,.lesson-footer .text-button svg{width:16px;height:16px;flex-shrink:0}
+.practice-area .practice-actions,.practice-area .recording-actions{gap:6px}
+
+/* Course information and study controls are separate header surfaces. */
+.header-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;flex:1 1 560px;min-width:0;max-width:1150px;margin-left:auto}
+.header-toolbar>.course-button{display:flex;flex:1 1 180px;min-width:0;max-width:none;min-height:42px;padding:8px 12px;border-radius:11px;background:#1b2436;overflow:hidden;text-align:left;overflow-wrap:normal;font-size:12px}
+.header-toolbar>.header-controls{flex:0 1 auto;min-width:0;max-width:100%;margin:0}
+:root[data-theme=light] .header-toolbar>.course-button{background:#ebe8f3}
+@media(max-width:760px){.header-toolbar{flex-basis:100%;width:100%;gap:8px}.header-toolbar>.course-button{flex:1 1 100%;width:100%;min-height:34px;padding:6px 10px;font-size:13px}.header-toolbar>.header-controls{flex:1 1 100%;width:100%;padding:0}}
+/* Lighter header surfaces; controls no longer sit on an extra background card. */
+.header-toolbar>.header-controls{background:transparent;padding:0;border-radius:0;gap:10px}
+:root[data-theme=light] .header-toolbar>.header-controls{background:transparent}
+.header-toolbar>.course-button{background:#a497ff08;border:1px solid var(--line);border-radius:9px}
+:root[data-theme=light] .header-toolbar>.course-button{background:#ffffff80;border-color:#e5e1ee}
+@media(max-width:760px){.header-toolbar>.header-controls{gap:8px}}
+
+/* Keep the course entry quiet and reserve the accent for learning mode. */
+.header-toolbar>.course-button,:root[data-theme=light] .header-toolbar>.course-button{background:transparent;border-color:transparent;padding:6px 4px;min-height:36px;box-shadow:none;border-radius:6px}.header-toolbar>.course-button:hover{background:#a497ff0d}.header-toolbar>.course-button>svg:last-child{color:var(--color-muted);opacity:.7}
+.header-controls .desktop-learning-modes{background:#a497ff0d;border-radius:8px;padding:3px}.header-controls .desktop-learning-modes button{color:var(--color-muted);padding:6px 14px}.header-controls .desktop-learning-modes button[aria-pressed=true]{background:var(--purple);color:#fff;box-shadow:0 1px 5px #7762ec25}:root[data-theme=light] .header-controls .desktop-learning-modes{background:#f2f0f7}
+.layout-picker{display:flex;align-items:center;gap:5px;color:var(--color-muted);font-size:12px;padding-left:7px}.header-controls .layout-picker select{font-size:12px;color:var(--color-muted);background:transparent;border-color:transparent;box-shadow:none;padding:6px 4px}
+@media(max-width:760px){.header-controls .layout-picker{display:none}.header-toolbar>.course-button{padding:4px 0}}
+
+/* Only the course text is interactive; spare header space is not a button. */
+.header-toolbar>.course-entry{display:flex;align-items:center;gap:8px;flex:1 1 180px;min-width:0;min-height:36px;color:var(--color-muted)}.course-entry>svg{flex-shrink:0}.course-entry>svg:last-child{opacity:.7}.course-entry .course-button{display:inline-flex;flex:0 1 auto;width:auto;min-width:0;max-width:100%;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;font-size:12px;overflow:hidden;text-align:left}.course-entry .course-button:hover{color:var(--color-accent);background:transparent}.course-entry .course-title{min-width:0}
+@media(max-width:760px){.header-toolbar>.course-entry{flex-basis:100%;width:100%;min-height:34px}.course-entry .course-button{font-size:13px}}
+
+/* Course identity lives in the player; the header only contains study controls. */
+.header-toolbar{flex:0 1 auto;justify-content:flex-end}
+@media(max-width:760px){.header-toolbar{flex:1 1 100%;width:100%}}
+
+/* In the subtitle tab, only the cue list scrolls inside the available viewport. */
+@media(max-width:760px){
+  .app-shell.show-subtitles{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .show-subtitles>.app-header,.show-subtitles>.alert{flex-shrink:0}
+  .show-subtitles>.study-grid{flex:1;min-height:0;overflow:hidden}
+  .show-subtitles .audio-card,.show-subtitles .mobile-study-tabs{flex-shrink:0}
+  .show-subtitles .subtitle-pane,.focus-layout.show-subtitles .subtitle-pane{flex:1;min-height:0;max-height:none;margin-bottom:8px}
+  .show-subtitles .subtitle-top,.show-subtitles .subtitle-foot{flex-shrink:0}
+  .show-subtitles .subtitle-list,.focus-layout.show-subtitles .subtitle-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+}
+
+.player-expand-button,.mini-time-separator,.mobile-subtitle-tools{display:none}
+@media(max-width:760px){
+  .mobile-layout .app-header .brand{display:none}
+  .mobile-layout .app-header{padding:8px 14px}
+  .mobile-layout .mobile-study-tabs{margin-top:6px}
+  .mobile-player-expandable{position:relative}
+  .mobile-player-expandable h1{padding-right:90px}
+  .mobile-player-expandable .player-expand-button{display:block;position:absolute;right:12px;top:6px;min-height:30px;border:0;background:transparent;color:var(--color-muted);font-size:11px;padding:4px}
+  .mobile-layout .mini-player{display:grid;grid-template-columns:minmax(0,1fr);row-gap:3px;margin:6px 12px 0;padding:8px 12px;border:0;border-radius:8px;background:transparent;text-align:left}
+  .mini-player h1{grid-row:1;grid-column:1;margin:0;min-height:24px;line-height:24px;font-size:14px}
+  .mini-player .audio-controls{grid-row:2;grid-column:1;justify-content:flex-start;gap:6px;margin:0;padding-right:100px;flex-wrap:nowrap}
+  .mini-player .audio-controls .icon-button{min-width:32px;min-height:32px;padding:6px}
+  .mini-player .play-button{width:32px;height:32px;min-height:32px}
+  .mini-player .play-button svg{width:18px;height:18px}
+  .mini-player .time-row{grid-row:2;grid-column:1;align-self:center;justify-self:end;justify-content:flex-end;gap:5px;font-size:10px;pointer-events:none}
+  .mini-player .mini-time-separator{display:inline}
+  .mini-player .timeline{grid-row:3;grid-column:1;margin:5px 0;height:4px}
+  .mini-player .loop-control,.mini-player .pcm-notice:not(.is-preparing){display:none}
+  .mini-player .pcm-notice{grid-row:4;margin:0}.mini-player .error-text{grid-row:5;margin-top:2px}
+  .show-subtitles .subtitle-top{padding:4px 8px}
+  .show-subtitles .subtitle-heading{flex-wrap:nowrap;gap:8px;min-height:36px}
+  .show-subtitles .subtitle-heading>div:first-child{gap:5px;flex-shrink:0}
+  .show-subtitles .subtitle-heading h2{font-size:13px}.show-subtitles .subtitle-heading>div:first-child>svg{width:16px;height:16px}
+  .show-subtitles .subtitle-heading .count{font-size:9px;padding:1px 4px}
+  .show-subtitles .subtitle-heading .subtitle-options{order:0;flex:1;flex-basis:auto;justify-content:flex-end;gap:0;margin:0;font-size:11px}
+  .show-subtitles .subtitle-options label{gap:4px;min-height:32px;white-space:nowrap}
+  .subtitle-options .desktop-subtitle-option,.subtitle-heading .backup-buttons,.show-subtitles .subtitle-foot{display:none}
+  .subtitle-heading .mobile-subtitle-tools{display:inline-flex;flex-shrink:0;min-height:32px;min-width:32px;padding:5px}
+  .subtitle-tools-sheet label{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 12px;font-size:14px}
+  .subtitle-tools-sheet>button{display:flex;align-items:center;gap:8px}
+}

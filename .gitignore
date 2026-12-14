@@ -1,0 +1,59 @@
+# Dependencies and build output (keep package-lock.json)
+node_modules/
+.npm-cache/
+.pnpm-store/
+.vite/
+dist/
+dist.zip
+*.tsbuildinfo
+*.log
+__pycache__/
+*.pyc
+
+# Local settings, secrets and study backups
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+*.pem
+*.key
+/concept-learner-*.json
+
+# Generated legacy textbooks and raw dictionary data
+/public/media/
+/public/subtitles/
+/src/data/catalog.json
+/dictionary-source/
+
+# Local audio diagnostics (keep the scripts)
+/diagnostics/*.mp3
+/diagnostics/*.lrc
+/diagnostics/*.wav
+
+# Test artifacts
+playwright-report/
+test-results/
+blob-report/
+coverage/
+tests/e2e/reports/
+
+# Editor directories and files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+yarn.lock
+design-qa.md
+
+# 本地数据库文件（SQLite 缓存/状态文件）
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3

@@ -1,0 +1,5 @@
+{
+  "sources": [
+    { "name": "新概念英语", "url": "https://nce.ichochy.com/data.json", "default": true }
+  ]
+}

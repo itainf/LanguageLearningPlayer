@@ -1,0 +1,82 @@
+/* Light appearance changes colors only; all layout and interaction rules are shared. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-page: #fcfcfd;
+  --color-panel: #ffffff;
+  --color-accent: #7052ce;
+  --color-ink: #28243b;
+  --color-muted: #69647b;
+  --line: #dedbe8;
+  --good: #167454;
+  --bad: #bd3458;
+  background: #fcfcfd;
+  color: var(--color-ink);
+}
+:root[data-theme="light"] {
+  select { background: #fff; border-color: #dcd7e8; }
+  kbd { background: #eeebf6; color: #575065; border-color: #d9d3e5; }
+  input[type="checkbox"], input[type="range"] { accent-color: #785bd2; }
+  .brand { color: #7154ce; }
+  .brand-sub, .eyebrow, .audio-meta, .time-row, .loop-control, .keyboard-hints, .summary, .app-footer, .subtitle-foot, .drawer-note, .range-label, .course-number, .word-field span { color: #706a80; }
+  .header-controls { background: #ebe8f3; }
+  .course-button { color: #514862; }
+  .course-button:hover { color: #6741bf; }
+  .mode-switch { background: #e2deed; }
+  .mode-switch button { color: #645a77; }
+  .mode-switch [aria-pressed="true"] { background: #795bd1; color: #fff; box-shadow: 0 2px 5px #5e42951a; }
+  .audio-card { background: radial-gradient(ellipse at 50% 30%, #f0eafa, #faf9fd 75%); border-color: #ded6ee; }
+  .disc { background: radial-gradient(circle, #e5d9f7, #eee7f8); border-color: #e9e1f5; color: #7853c4; box-shadow: 0 0 0 1px #c9b7e540, 0 0 35px #a48bc012; }
+  .wave span { background: #9a81ce; }
+  .local-badge { color: #665e78; }
+  .icon-button { color: #776c89; }
+  .icon-button:hover:not(:disabled) { background: #e9e2f3; color: #6843b7; }
+  .play-button, .primary-button { background: #7b5ad1; color: #fff; }
+  .play-button:hover, .primary-button:hover { background: #6947bd; }
+  .primary-button kbd { background: #ffffff21; border-color: #ffffff30; color: #fff; }
+  .secondary-button { background: #eae4f3; color: #57476b; }
+  .secondary-button:hover { background: #dfd5ed; }
+  .text-button { color: #6a5e7a; }
+  .text-button:hover:not(:disabled) { color: #6843b7; background: #ece5f5; }
+  .word-field input { color: #30253f; border-bottom-color: #a29aaa; }
+  .word-field input:focus { background: #9b78df0a; border-bottom-color: #8960cd; outline-color: #8960cd45; }
+  .word-field input.good { color: var(--good); border-color: var(--good); }
+  .word-field input.bad { color: var(--bad); border-color: var(--bad); }
+  .word-field .word-punctuation { color: var(--color-ink); }
+  .feedback { color: #7150ae; }
+  .revealed { color: #594080; }
+  .completion-track { background: #e3deec; }
+  .completion-track span { background: #9474cf; }
+  .subtitle-pane { background: #fff; }
+  .subtitle-heading { color: #7751bd; }
+  .count { background: #eee5f8; color: #7751bd; }
+  .subtitle-options { color: #6a6277; }
+  .subtitle-list { scrollbar-color: #cec1e0 transparent; }
+  .subtitle-row:hover { background: #f6f2fa; }
+  .subtitle-row.selected { background: #f0e9f8; border-left-color: #9b79ce; }
+  .cue-copy, .selected .cue-copy { color: #111111; }
+  .cue-timestamp { color: #8a6aaf; }
+  .hidden-copy { color: #82748d; }
+  .hidden-line { background: #e0d7e9; }
+  .selected .hidden-line { background: linear-gradient(90deg, #a17fce 20%, #d5c6e5 20%); }
+  .app-footer button { color: #7952b9; }
+  .drawer-overlay { background: #31233e50; }
+  .course-drawer { background: #fbf9fe; border-color: #ddd4e8; box-shadow: 20px 0 70px #36224620; }
+  .book-tabs button { background: #f0ebf6; color: #6a5b79; border-color: #ddd3e8; }
+  .book-tabs [aria-pressed="true"] { background: #8563c8; color: #fff; border-color: #8563c8; }
+  .course-list button:hover { background: #f0eaf7; }
+  .course-list button[aria-current="true"] { background: #eae0f6; color: #69449c; }
+  .drawer-note { border-color: #ded6e8; }
+  .remote-import { background: #f3eef9; border-color: #ddd0ec; }
+  .remote-import summary, .course-editor h3 { color: #7952b9; }
+  .remote-import label, .remote-import p { color: #71647d; }
+  .remote-import input { background: #fff; color: #30283c; border-color: #d9cde5; }
+  .error-text, .remote-import .error-text { color: #b83255; }
+  .alert { color: #9f2447; background: #fbe8ed; }
+  .loading, .empty-state { color: #71647d; }
+  .record-button { background: #eee5f7; color: #6e469f; border-color: #baa0d6; }
+  .record-dot { background: #9873c5; }
+  .record-button.recording { background: #fce9ef; color: #a63152; border-color: #dc8da3; }
+  .recording .record-dot { background: #d14c70; }
+}
+
+:root[data-theme="light"] .cue-copy .subtitle-translation{color:#262626}
