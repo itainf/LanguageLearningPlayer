@@ -1,4 +1,4 @@
-# Concept Learner · 新概念英语
+# LanguageLearningPlayer · 语言学校播放软件
 
 Vue 3 + TypeScript + Vite + Tailwind CSS 的本地英语学习工程。Pinia 管理状态，Dexie/IndexedDB 保存记录，Lucide 提供图标。无后端、无账号、无在线音频依赖。
 
