@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch, nextTick, useId } from 'vue'
-import Dexie, { type Table } from 'dexie'
+import { db, speakEnglish, type Word } from '../lib/vocabulary'
 import { Download, Pencil, Plus, Trash2, Volume2, LoaderCircle } from 'lucide-vue-next'
 import { lookupLocal, cleanLookupWord } from '../lib/dictionary'
 const props = defineProps<{ source: string; sentence: string; selectedWord?: string }>()
-interface Word { word: string; phonetic: string; meaning: string; note: string; source: string; sentence: string; mastered: boolean; created: number }
-const db = new Dexie('language-player-vocabulary') as Dexie & { words: Table<Word, string> }
-db.version(1).stores({ words: 'word,created,mastered' })
 const words = ref<Word[]>([]), query = ref(''), filter = ref('all'), error = ref(''), editing = ref(false), original = ref('')
 const blank = (): Word => ({ word: '', phonetic: '', meaning: '', note: '', source: props.source, sentence: props.sentence, mastered: false, created: Date.now() })
 const form = ref(blank())
@@ -37,13 +34,8 @@ async function lookup() {
 }
 function speakLocally(word: string, request: number) {
   if (!('speechSynthesis' in window)) { lookupNotice.value = '当前浏览器不支持英语朗读。'; return }
-  const voices = window.speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang))
-  const utterance = new SpeechSynthesisUtterance(word)
-  utterance.lang = 'en-GB'
-  utterance.voice = voices.find(v => v.lang === 'en-GB') || voices[0] || null
-  utterance.rate = .85
-  utterance.onerror = () => { if (request === lookupRequest) lookupNotice.value = '浏览器朗读失败，请检查系统是否安装英语语音，然后重试。' }
-  speechOwned = true; window.speechSynthesis.speak(utterance)
+  speakEnglish(word, () => { if (request === lookupRequest) lookupNotice.value = '浏览器朗读失败，请检查系统是否安装英语语音，然后重试。' })
+  speechOwned = true
   lookupNotice.value = '正在使用浏览器英语朗读（合成语音）。'
 }
 function pronounce(savedWord?: string) {

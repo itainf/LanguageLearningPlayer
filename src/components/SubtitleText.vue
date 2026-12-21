@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EnglishWords from './EnglishWords.vue'
 import { computed } from 'vue'
 
 const props = defineProps<{ text: string }>()
@@ -10,7 +11,7 @@ const lines = computed(() => {
 </script>
 
 <template>
-  <span>{{ lines.original }}<span v-if="lines.translation" class="subtitle-translation">{{ lines.translation }}</span></span>
+  <span><EnglishWords :text="lines.original" /><span v-if="lines.translation" class="subtitle-translation">{{ lines.translation }}</span></span>
 </template>
 
 <style scoped>

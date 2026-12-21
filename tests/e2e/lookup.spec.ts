@@ -1,0 +1,68 @@
+import { test, expect, type Page } from '@playwright/test'
+
+async function lesson(page: Page) {
+  await page.route('**/config/sources.json', route => route.fulfill({ json: { sources: [
+    { name: '测试课本', url: 'http://127.0.0.1:5173/demo-english/data.json' }
+  ] } }))
+  await page.route('**/daily/001.lrc', route => route.fulfill({
+    body: '[00:00.250]A window /ˈwɪndəʊ/ seat. | 靠窗的座位。\n[00:06.000]This table is free. | 这张桌子空着。'
+  }))
+  await page.goto('/')
+  await page.getByRole('button', { name: '选择课程', exact: true }).click()
+  await page.getByRole('button', { name: /A Window Seat/ }).click()
+  await expect(page.locator('.current-sentence')).toContainText('window')
+}
+test('hover shows local definition, saves actual sentence, highlights and respects settings', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(speechSynthesis, 'speak', { value: (u: SpeechSynthesisUtterance) => document.body.dataset.spoken = u.text }))
+  await lesson(page)
+  const word = page.locator('.current-sentence [data-word="window"]')
+  const popup = page.getByRole('dialog', { name: '单词释义' })
+  await expect(page.locator('.current-sentence [data-word]')).toHaveCount(3)
+  await word.hover()
+  await expect(popup).toContainText('窗')
+  await popup.getByLabel('朗读单词').click()
+  await expect(page.locator('body')).toHaveAttribute('data-spoken','window')
+  await popup.getByText('加入生词本').click()
+  await expect(popup).toContainText('已加入生词本')
+  await expect(page.locator('.saved-word')).toHaveCount(2)
+  await page.mouse.move(2,2)
+  await expect(popup).toBeHidden()
+  await page.getByLabel('生词本',{ exact:true }).click()
+  await expect(page.locator('.vocabulary-card')).toContainText('窗')
+  await page.getByLabel('设置',{ exact:true }).click()
+  await page.getByLabel('查词时自动暂停').check()
+  await page.getByLabel('关闭功能面板').click()
+  await page.getByRole('button',{ name: '播放', exact:true }).click()
+  const paused = () => page.locator('audio').evaluate((a:HTMLAudioElement)=>a.paused)
+  await expect.poll(paused).toBe(false)
+  await page.locator('.subtitle-row [data-word="table"]').hover()
+  await expect(popup).toContainText('桌')
+  await expect.poll(paused).toBe(true)
+  await page.keyboard.press('Escape')
+  await expect.poll(paused).toBe(false)
+  await page.getByLabel('设置',{ exact:true }).click()
+  await page.getByLabel('悬停查词',{exact:true}).uncheck()
+  await page.reload()
+  await expect(page.locator('.current-sentence')).toBeVisible()
+  await expect(page.locator('[data-word]')).toHaveCount(0)
+})
+test.describe('touch lookup', () => {
+  test.use({ viewport:{ width:390,height:844 },isMobile:true,hasTouch:true })
+  test('long press opens a sheet without playing, short tap still plays', async ({page})=>{
+    await lesson(page)
+    await page.getByRole('tab',{name:/字幕/}).tap()
+    const word = page.locator('.subtitle-row [data-word="table"]')
+    const box = (await word.boundingBox())!
+    const session = await page.context().newCDPSession(page)
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+5,y:box.y+5}]})
+    const sheet = page.locator('.lookup-card.sheet')
+    await expect(sheet).toContainText('桌')
+    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+    await expect(sheet).toBeVisible()
+    await expect(page.locator('.subtitle-row.selected')).toContainText('window')
+    await sheet.getByLabel('关闭查词').tap()
+    await word.tap()
+    await expect(page.locator('.subtitle-row.selected')).toContainText('table')
+    await expect(page.getByRole('button',{name:'暂停',exact:true})).toBeVisible()
+  })
+})

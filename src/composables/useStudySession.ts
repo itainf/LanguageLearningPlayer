@@ -117,6 +117,15 @@ export function useStudySession() {
   let boundaryTimer: ReturnType<typeof setTimeout> | undefined, playRequest = 0
   let raf = 0, saveTimer: ReturnType<typeof setTimeout> | undefined
   function pause() { ++playRequest; clearTimeout(boundaryTimer); compareKey.value = ''; audio.value?.pause(); playing.value = false }
+  function suspendForLookup() {
+    const player = audio.value, request = playRequest
+    if (!player || player.paused || player.ended) return
+    player.pause()
+    return () => {
+      if (player === audio.value && request === playRequest && player.paused && !player.ended)
+        void player.play().catch(() => { if (request === playRequest) audioError.value = '请点击播放继续。' })
+    }
+  }
   function persistSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(() => s.save(), 400) }
   function endTime() { return sentenceEnd(playbackCues.value, s.cue, duration.value) }
   function scheduleBoundary() {
@@ -402,6 +411,7 @@ export function useStudySession() {
     compareRecording,
     resultClass,
     pause,
+    suspendForLookup,
     persistSoon,
     play,
     onEnded,

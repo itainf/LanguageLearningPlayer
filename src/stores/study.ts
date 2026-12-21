@@ -9,6 +9,8 @@ import { validRemoteLessons, groupRemoteBooks } from '../lib/remote'
 
 interface Recitation { showChinese?: boolean; drafts?: Record<string, string[]>; mastered: string[]; difficult: string[]; positions: Record<string, number> }
 interface Snapshot {
+  wordLookup?: boolean
+  pauseOnLookup?: boolean
   sourceSettings?: SourceSettings
   recitation?: Recitation;
   id: 'study'; version: 1; bookId: number; lessonId: string; mode: 'learn' | 'dictate' | 'shadow' | 'recite'; hideUnfinished: boolean;
@@ -18,6 +20,7 @@ const db = new Dexie('concept-learner') as Dexie & { state: Table<Snapshot, stri
 db.version(1).stores({ state: 'id' })
 
 export const useStudy = defineStore('study', () => {
+  const wordLookup = ref(true), pauseOnLookup = ref(false)
   const online = useOnline()
   const remoteLessons = ref<Lesson[]>([])
   const emptyBook: Book = { id: 0, name: '', subtitle: '', lessons: [{ id: '', label: '', title: '', audio: '', cues: [] }] }
@@ -33,7 +36,7 @@ export const useStudy = defineStore('study', () => {
   const book = computed(() => books.value.find(b => b.id === bookId.value) || emptyBook)
   const lesson = computed(() => book.value.lessons.find(l => l.id === lessonId.value) || book.value.lessons[0]!)
   const key = (i = cue.value) => `${lesson.value.id}:${i}`
-  function snapshot(): Snapshot { return JSON.parse(JSON.stringify({ id: 'study', version: 1, sourceSettings: online.settings, recitation: recitation.value, onlineSelection: online.selection(lessonId.value), fontSize: fontSize.value, theme: theme.value, layout: layout.value, bookId: bookId.value, lessonId: lesson.value.id, mode: mode.value, hideUnfinished: hideUnfinished.value, rate: rate.value, loop: loop.value, time: time.value, cue: cue.value, drafts: drafts.value, completed: completed.value, mistakes: mistakes.value, remoteLessons: remoteLessons.value })) }
+  function snapshot(): Snapshot { return JSON.parse(JSON.stringify({ id: 'study', version: 1, wordLookup: wordLookup.value, pauseOnLookup: pauseOnLookup.value, sourceSettings: online.settings, recitation: recitation.value, onlineSelection: online.selection(lessonId.value), fontSize: fontSize.value, theme: theme.value, layout: layout.value, bookId: bookId.value, lessonId: lesson.value.id, mode: mode.value, hideUnfinished: hideUnfinished.value, rate: rate.value, loop: loop.value, time: time.value, cue: cue.value, drafts: drafts.value, completed: completed.value, mistakes: mistakes.value, remoteLessons: remoteLessons.value })) }
   async function ensureSubtitles(id: string) {
     if (id.startsWith('online-')) { await online.ensureCues(id); return }
 
@@ -62,6 +65,8 @@ export const useStudy = defineStore('study', () => {
       if (r.drafts !== undefined && (!r.drafts || Array.isArray(r.drafts) || typeof r.drafts !== 'object' || !Object.entries(r.drafts).every(([k,v]) => k.length < 100 && Array.isArray(v) && v.length < 300 && v.every(w => typeof w === 'string' && w.length <= 200)))) throw new Error('默写记录无效')
       if (![r.mastered,r.difficult].every(a => Array.isArray(a) && a.every(k => typeof k === 'string' && k.length < 100)) || !r.positions || typeof r.positions !== 'object' || !Object.values(r.positions).every(i => Number.isInteger(i) && i >= 0)) throw new Error('背诵记录无效')
     }
+    wordLookup.value = data.wordLookup !== false
+    pauseOnLookup.value = data.pauseOnLookup === true
     if (sources) online.settings = sources
     recitation.value = data.recitation ? { ...data.recitation, showChinese: data.recitation.showChinese ?? true, drafts: data.recitation.drafts ?? {} } : { showChinese: true, drafts: {}, mastered: [], difficult: [], positions: {} }
     fontSize.value = data.fontSize ?? 'small'
@@ -77,7 +82,7 @@ export const useStudy = defineStore('study', () => {
     const data = snapshot()
     saving = saving.then(async () => { await db.state.put(data); storageError.value = '' }).catch(() => { storageError.value = '无法保存浏览器记录，请导出备份。' })
   }
-  watch(() => online.settings, save)
+  watch([() => online.settings, wordLookup, pauseOnLookup], save)
   async function load() {
     try { const data = await db.state.get('study'); if (data) await apply(data); else await ensureSubtitles(lessonId.value) }
     catch { storageError.value = '记录或字幕读取失败，请检查文件后重试。'; await ensureSubtitles(lessonId.value).catch(() => {}) }
@@ -122,5 +127,5 @@ export const useStudy = defineStore('study', () => {
     save()
   }
   async function importBackup(text: string) { const data = JSON.parse(text); if (data.version !== 1 || data.id !== 'study') throw new Error('不支持的备份格式'); await apply(data); save(); await saving }
-  return { recitation, resetLessonDictation, fontSize, theme, editRemote, layout, addRemote, books, bookId, lessonId, mode, hideUnfinished, rate, loop, time, cue, drafts, completed, mistakes, ready, storageError, book, lesson, key, select, save, load, exportBackup, importBackup }
+  return { wordLookup, pauseOnLookup, recitation, resetLessonDictation, fontSize, theme, editRemote, layout, addRemote, books, bookId, lessonId, mode, hideUnfinished, rate, loop, time, cue, drafts, completed, mistakes, ready, storageError, book, lesson, key, select, save, load, exportBackup, importBackup }
 })
